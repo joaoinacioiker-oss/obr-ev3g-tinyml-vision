@@ -46,15 +46,17 @@ obr-ev3g-tinyml-vision/
 ├── esp32_s3_cam/                          # Fase 2 — Protocolo I2C (Bloco Dexter Industries EV3-G)
 │   ├── main.cpp                           # Inferência FOMO + Slave I2C Dual-Core (FreeRTOS)
 │   ├── visualizador.py                    # Framebuffer remoto em Python/OpenCV + coleta de dataset
+│   ├── coletor_fotos.cpp                  # Firmware ESP32-S3 para captura periódica 240x240 via Serial
+│   ├── salvar_fotos_serial.py             # Receptor Python para reconstruir e salvar os JPEGs no PC
 │   └── lib/
-│       └── S3_inferencing/                # Biblioteca C++ do modelo FOMO exportada pelo Edge Impulse
+│       └── S3_inferencing.zip             # Biblioteca C++ do modelo FOMO exportada pelo Edge Impulse (extrair em lib/)
 ├── esp32_cam_legado/                      # Fase 1 — Protótipo inicial AI-Thinker ESP32-CAM (UART)
-│   └── main.cpp                           # Inferência FOMO 96x96 + Serial UART
+│   ├── main.cpp                           # Inferência FOMO 96x96 + Serial UART
+│   └── lib/
+│       └── champion_inferencing.zip       # Biblioteca C++ do modelo FOMO inicial (extrair em lib/)
 └── docs/
     └── guia-trocar-modelo-fomo-esp32s3.pdf # Manual técnico de deploy Edge Impulse + PlatformIO
 ```
-
----
 
 ## 🛠️ 4. Engenharia de Hardware e Óptica
 
