@@ -15,11 +15,14 @@
   * **Giovana Daltro Brandão** — Segunda Construtora (Montagem mecânica das esteiras 3D com borrachas denteadas em X, ajustes de tolerância e análise de campo).
   * **Pedro Lucas Daltro Brandão** — Segundo Programador (Lógica de desvio de obstáculos com ToF + ultrassônicos laterais e calibração fina das transições de cor).
 
-### Histórico de Títulos e Classificações
+### Histórico de Títulos e Avaliações Oficiais
 * 🥇 **1º Lugar — OBR Estadual Bahia Nível 2 (2025 e 2026)** (Bicampeã Estadual)
 * 🏆 **Supercampeã — FIRA Bahia 2026**
-* 🇧🇷 **14º Lugar — Etapa Nacional OBR 2026** (Evolução de 5 posições com arquitetura híbrida TinyML + ToF)
-* 🇧🇷 **19º Lugar — Etapa Nacional OBR 2025** (Primeira participação nacional da equipe, utilizando arquitetura LEGO EV3 pura)
+* 🇧🇷 **14º Lugar Geral — Etapa Nacional OBR 2026** (Evolução de 5 posições com arquitetura híbrida TinyML + ToF)
+  * 📄 **Avaliação do Pôster Científico (Nacional OBR 2026):** **36 / 36 pontos** (Nota Máxima — 100%)
+  * 📘 **Avaliação do Relatório Técnico (Nacional OBR 2026):** **93 / 96 pontos** (96,9% de aproveitamento)
+* 🇧🇷 **19º Lugar Geral — Etapa Nacional OBR 2025** (Estreia nacional com arquitetura LEGO EV3 pura)
+
 ---
 ## 📌 Sumário
 1. [A Concepção do Projeto](#-1-a-concepção-do-projeto-unindo-a-ia-ao-kit-lego)
