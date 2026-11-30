@@ -1,0 +1,189 @@
+#include <Arduino.h>
+#include <champion_inferencing.h>
+#include "edge-impulse-sdk/dsp/image/image.hpp"
+#include "esp_camera.h"
+
+// Configuração dos pinos para AI Thinker ESP32-CAM
+#define PWDN_GPIO_NUM     32
+#define RESET_GPIO_NUM    -1
+#define XCLK_GPIO_NUM      0
+#define SIOD_GPIO_NUM     26
+#define SIOC_GPIO_NUM     27
+#define Y9_GPIO_NUM       35
+#define Y8_GPIO_NUM       34
+#define Y7_GPIO_NUM       39
+#define Y6_GPIO_NUM       36
+#define Y5_GPIO_NUM       21
+#define Y4_GPIO_NUM       19
+#define Y3_GPIO_NUM       18
+#define Y2_GPIO_NUM        5
+#define VSYNC_GPIO_NUM    25
+#define HREF_GPIO_NUM     23
+#define PCLK_GPIO_NUM     22
+
+#define FLASH_GPIO_NUM     4  // LED Flash frontal
+#define LED_RED_GPIO_NUM  33  // LED vermelho traseiro pequeno
+
+#define TX2_PIN 14 // Pino de dados que vai para o LEGO EV3
+#define RX2_PIN 15 
+
+static camera_config_t camera_config = {
+    .pin_pwdn = PWDN_GPIO_NUM,
+    .pin_reset = RESET_GPIO_NUM,
+    .pin_xclk = XCLK_GPIO_NUM,
+    .pin_sccb_sda = SIOD_GPIO_NUM, 
+    .pin_sccb_scl = SIOC_GPIO_NUM,
+    .pin_d7 = Y9_GPIO_NUM,
+    .pin_d6 = Y8_GPIO_NUM,
+    .pin_d5 = Y7_GPIO_NUM,
+    .pin_d4 = Y6_GPIO_NUM,
+    .pin_d3 = Y5_GPIO_NUM,
+    .pin_d2 = Y4_GPIO_NUM,
+    .pin_d1 = Y3_GPIO_NUM,
+    .pin_d0 = Y2_GPIO_NUM,
+    .pin_vsync = VSYNC_GPIO_NUM,
+    .pin_href = HREF_GPIO_NUM,
+    .pin_pclk = PCLK_GPIO_NUM,
+    .xclk_freq_hz = 20000000,
+    .ledc_timer = LEDC_TIMER_0,
+    .ledc_channel = LEDC_CHANNEL_0,
+    .pixel_format = PIXFORMAT_RGB565, 
+    .frame_size = FRAMESIZE_96X96,    
+    .jpeg_quality = 12,
+    .fb_count = 1,
+    .fb_location = CAMERA_FB_IN_PSRAM,
+    .grab_mode = CAMERA_GRAB_WHEN_EMPTY
+};
+
+int cut_and_convert_fb(camera_fb_t *fb, signal_t *signal) {
+    signal->total_length = EI_CLASSIFIER_INPUT_WIDTH * EI_CLASSIFIER_INPUT_HEIGHT;
+    signal->get_data = [fb](size_t offset, size_t length, float *out_ptr) -> int {
+        size_t pixel_offset = offset * 2;
+        for (size_t i = 0; i < length; i++) {
+            uint16_t pal = (fb->buf[pixel_offset] << 8) | fb->buf[pixel_offset + 1];
+            pixel_offset += 2;
+            
+            uint8_t r = ((pal & 0xF800) >> 11) << 3;
+            uint8_t g = ((pal & 0x07E0) >> 5) << 2;
+            uint8_t b = (pal & 0x001F) << 3;
+            
+            out_ptr[i] = (r << 16) | (g << 8) | b;
+        }
+        return 0;
+    };
+    return 0;
+}
+
+void setup() {
+    delay(2000); 
+    Serial.begin(115200);
+    Serial2.begin(115200, SERIAL_8N1, RX2_PIN, TX2_PIN);
+    
+    pinMode(FLASH_GPIO_NUM, OUTPUT);
+    pinMode(LED_RED_GPIO_NUM, OUTPUT);
+    
+    // 💡 3 piscadas clássicas de boot
+    for(int i = 0; i < 3; i++) {
+        digitalWrite(FLASH_GPIO_NUM, HIGH);
+        delay(150);
+        digitalWrite(FLASH_GPIO_NUM, LOW);
+        delay(150);
+    }
+
+    digitalWrite(FLASH_GPIO_NUM, LOW);   
+    digitalWrite(LED_RED_GPIO_NUM, HIGH); 
+
+    esp_err_t err = esp_camera_init(&camera_config);
+    if (err == ESP_OK) {
+        sensor_t *s = esp_camera_sensor_get();
+        s->set_whitebal(s, 1);       
+        s->set_gain_ctrl(s, 1);      
+        s->set_exposure_ctrl(s, 1);  
+        s->set_sharpness(s, 2);      
+    } else {
+        while (1) {
+            digitalWrite(LED_RED_GPIO_NUM, !digitalRead(LED_RED_GPIO_NUM));
+            delay(100);
+        }
+    }
+}
+
+String alvo_oficial = "vazio";
+int frames_confirmados = 0;
+
+void loop() {
+    pinMode(FLASH_GPIO_NUM, OUTPUT);
+    digitalWrite(FLASH_GPIO_NUM, LOW);
+
+    camera_fb_t *fb = esp_camera_fb_get();
+    if (!fb) { delay(10); return; }
+
+    signal_t signal;
+    cut_and_convert_fb(fb, &signal);
+
+    ei_impulse_result_t result = { 0 };
+    EI_IMPULSE_ERROR ei_err = run_classifier(&signal, &result, false);
+    if (ei_err != EI_IMPULSE_OK) {
+        esp_camera_fb_return(fb);
+        delay(10);
+        return;
+    }
+
+    String alvo_deste_frame = "vazio";
+    float maior_confianca = 0.0;
+    int envia_x = 0, envia_y = 0, envia_w = 0, envia_h = 0;
+
+    for (size_t i = 0; i < result.bounding_boxes_count; i++) {
+        auto bb = result.bounding_boxes[i];
+        
+        bool passa_filtro = false;
+        if (strcmp(bb.label, "prata") == 0 && bb.value >= 0.58) passa_filtro = true;
+        if (strcmp(bb.label, "preta") == 0 && bb.value >= 0.35) passa_filtro = true;
+
+        if (passa_filtro && bb.value > maior_confianca) {
+            maior_confianca = bb.value;
+            alvo_deste_frame = String(bb.label);
+            envia_x = bb.x;
+            envia_y = bb.y;
+            envia_w = bb.width;
+            envia_h = bb.height;
+        }
+    }
+
+    // Filtro de amortecimento assimétrico balanceado
+    if (alvo_deste_frame == alvo_oficial) {
+        frames_confirmados = 0; 
+    } else {
+        frames_confirmados++;
+        int limite_frames = (alvo_deste_frame == "prata") ? 2 : 1;
+
+        if (frames_confirmados >= limite_frames) { 
+            alvo_oficial = alvo_deste_frame;
+            frames_confirmados = 0;
+        }
+    }
+
+    // 🔒 CONVERSOR DE PROTOCOLO: Transforma texto em ID numérico para o bloco OFDL
+    int connection_status = 1; // 1 = Câmera Conectada e Viva
+    int id_num = 0;            // 0 = Vazio por padrão
+
+    if (alvo_oficial == "preta") {
+        id_num = 1;
+    } else if (alvo_oficial == "prata") {
+        id_num = 2;
+    } else if (alvo_oficial == "vazio") {
+        id_num = 0;
+        envia_x = 0; envia_y = 0; envia_w = 0; envia_h = 0;
+    }
+
+    // ⚡ TRANSMISSÃO MATRIZ: Envia rigorosamente o formato esperado pelo bloco OpenMV
+    // Estrutura: ConnectionStatus; ID; X; Y; W; H
+    Serial2.printf("%d;%d;%d;%d;%d;%d\n", connection_status, id_num, envia_x, envia_y, envia_w, envia_h);
+    
+    // Print legível no seu notebook para diagnóstico fácil
+    Serial.printf("Status:%d | ID:%d (%s) | Eixos:[%d,%d,%d,%d]\n", connection_status, id_num, alvo_oficial.c_str(), envia_x, envia_y, envia_w, envia_h);
+
+    digitalWrite(LED_RED_GPIO_NUM, !digitalRead(LED_RED_GPIO_NUM));
+    esp_camera_fb_return(fb);
+    delay(5); 
+}
