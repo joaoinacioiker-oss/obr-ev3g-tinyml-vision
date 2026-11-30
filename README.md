@@ -18,10 +18,9 @@
 ### Histórico de Títulos e Classificações
 * 🥇 **1º Lugar — OBR Estadual Bahia Nível 2 (2025 e 2026)** (Bicampeã Estadual)
 * 🏆 **Supercampeã — FIRA Bahia 2026**
-* 🇧🇷 **14º Lugar — Etapa Nacional OBR 2026**
-
+* 🇧🇷 **14º Lugar — Etapa Nacional OBR 2026** (Evolução de 5 posições com arquitetura híbrida TinyML + ToF)
+* 🇧🇷 **19º Lugar — Etapa Nacional OBR 2025** (Primeira participação nacional da equipe, utilizando arquitetura LEGO EV3 pura)
 ---
-
 ## 📌 Sumário
 1. [A Concepção do Projeto](#-1-a-concepção-do-projeto-unindo-a-ia-ao-kit-lego)
 2. [Demonstração Prática em Vídeo](#-2-demonstração-prática-em-vídeo)
