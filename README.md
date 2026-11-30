@@ -147,12 +147,12 @@ Com base nos dados coletados na Etapa Nacional, foi desenhada uma arquitetura de
 3. Visão Neural de Alta Velocidade (OpenMV AE3 + YOLO INT8): Evolução da H7 R2 para a OpenMV AE3 (sensor Global Shutter, NPU Arm Ethos-U55 e sensor ToF multizona 8×8 integrado), permitindo executar modelos YOLO quantizados em movimento contínuo, sem necessidade de pausas de 8 ms durante o giro.
 4. Redimensionamento de Torque: Dedicação de um Hub secundário exclusivo para os atuadores de resgate com caixa de redução de alto torque projetada para cargas acima de 80g.
 
- **10. Créditos, Ferramentas e Referências Técnicas**
+## 🙏 10. Créditos, Ferramentas e Referências Técnicas
 
 Este projeto foi construído sobre ferramentas open-source da comunidade de robótica educacional e adaptadas para fusão de sensores e TinyML em competição:
 • OFDL (Open Future Development Lab): Pelo desenvolvimento do bloco customizado OpenMV para LEGO EV3-G (blocks.xml), do script base main.py e da estrutura de comunicação serial UART/LPF2 que serviram de base para todas as modificações de injeção dinâmica do eixo Z (ToF VL53L1X) e pipeline híbrido FOMO + LAB.
 • Tufts University (CEEO) & Anthony Hsu: Pelo desenvolvimento original da biblioteca LPF2.py (emulação do aperto de mão elétrico e protocolo LUMP/LPF2 em MicroPython com recuperação automática de NACK).
 • Dexter Industries: Pelo bloco I2C customizado para LEGO Mindstorms EV3-G, utilizado na Fase 2 para estabelecer a comunicação via barramento I2C entre o EV3 e a ESP32-S3-CAM atuando como escravo I2C.
 • Edge Impulse: Pela plataforma de treinamento e quantização (INT8) dos modelos FOMO (MobileNetV2 0.35) embarcados tanto na ESP32-S3 quanto na OpenMV Cam H7 R2.
-## 🏆 9. Resultados na Etapa Nacional (OBR 2026) e Evolução Projetada
+
 
