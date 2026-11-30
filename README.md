@@ -60,7 +60,7 @@ obr-ev3g-tinyml-vision/
 
 ### Desafio 4.1: Limitações da ESP32-CAM e Superaquecimento por Compartilhamento de Pinos
 * **Problema:** Os primeiros testes com a AI-Thinker ESP32-CAM operavam no limite dos núcleos (~1.5 FPS) e compartilhavam o pino de clock com o LED Flash frontal, gerando aquecimento excessivo e ruído térmico na imagem.
-* **Solução:** Migração para a **ESP32-S3-CAM N16R8** (Xtensa LX7 com aceleração vetorial **ESP-NN** e câmera OV5640), derrubando a inferência de `614 ms` para `90–115 ms` (~25–30 FPS) e isolando completamente o barramento dos GPIOs.
+* **Solução:** Migração para a **ESP32-S3-CAM N16R8** (Xtensa LX7 com aceleração vetorial **ESP-NN** e câmera OV5640), derrubando a inferência de `614 ms` para `90–115 ms` (~7 FPS reais considerando captura JPEG + conversão RGB888 + inferência FOMO) e isolando completamente o barramento dos GPIOs.
 
 ### Desafio 4.2: Reflexo Especular da Esfera Prata e Erro de Escala
 * **Problema:** A esfera prata atua como um espelho esférico perfeito, refletindo o ambiente ao redor. Além disso, modelos **FOMO** retornam apenas o **centroide `(x, y)`** (sem *bounding box* real de largura/altura), tornando impossível estimar distância apenas pelo tamanho visual.
@@ -79,7 +79,7 @@ obr-ev3g-tinyml-vision/
 ### Desafio 5.2: Arquitetura Híbrida (FOMO + Visão Clássica LAB)
 * **Problema:** Tentativas de usar apenas visão clássica (`find_blobs` + `find_circles`) falharam na esfera prata porque seus reflexos geravam histogramas idênticos aos da lona branca/cinza. Por outro lado, treinar classes grandes de paredes na rede neural consumia memória e reduzia o FPS.
 * **Solução:** Pipeline híbrido simultâneo na **OpenMV Cam H7 R2**:
-  1. **TinyML (FOMO):** Processa exclusivamente as esferas (**Prata** e **Preta**) com alta resiliência a reflexos (~15 FPS estáveis).
+  1. **TinyML (FOMO):** Processa exclusivamente as esferas (**Prata** e **Preta**) com alta resiliência a reflexos (~18 FPS reais na OpenMV IDE).
   2. **Visão Clássica (`find_blobs` em espaço LAB):** Detecta os triângulos **Vermelho** e **Verde** usando limiares restritos sem custo computacional extra.
   3. **Hierarquia de Prioridade:** `Esfera Prata > Esfera Preta > Área de Descarte (Vermelho/Verde)`.
 
@@ -103,7 +103,7 @@ obr-ev3g-tinyml-vision/
 | Fase | Hardware | Comunicação com EV3 | Depuração | Resultado |
 | :--- | :--- | :--- | :--- | :--- |
 | **1** | ESP32-CAM (AI-Thinker) | Ainda não havia comunicação com EV3, foi uma fase para testes do modelo de IA | Monitor Serial | ~1.5 FPS; gargalo térmico e de pinagem. |
-| **2** | ESP32-S3-CAM N16R8 (OV5640) | **I2C Slave Dual-Core (Bloco Dexter Industries EV3-G)** | `visualizador.py` (OTG) | 25–30 FPS; suscetível a ruído eletromagnético dos motores no barramento I2C e qualidade da câmera ruim para identificar esferas de média a longa a distância. |
+| **2** | ESP32-S3-CAM N16R8 (OV5640) | **I2C Slave Dual-Core (Bloco Dexter Industries EV3-G)** | `visualizador.py` (OTG) | ~7 FPS reais; suscetível a ruído eletromagnético dos motores no barramento I2C e qualidade da câmera ruim para identificar esferas de média a longa a distância. |
 | **3 (Final)** | **OpenMV Cam H7 R2 + VL53L1X** | **UART Emulado LPF2 (`AutoID: 85` — Bloco OFDL EV3-G)** | **OpenMV IDE (Framebuffer nativo)** | **Comunicação blindada, fusão X/Y/Z em tempo real e estabilidade total na Nacional.** |
 
 ---
