@@ -133,7 +133,7 @@ obr-ev3g-tinyml-vision/
 | Fase | Hardware | Comunicação com EV3 | Depuração | Resultado |
 | :--- | :--- | :--- | :--- | :--- |
 | **1** | ESP32-CAM (AI-Thinker) | UART Serial | Monitor Serial | ~1.5 FPS; gargalo térmico e de pinagem. |
-| **2** | ESP32-S3-CAM N16R8 (OV5640) | **I2C Slave Dual-Core (Bloco Dexter Industries EV3-G)** | `visualizador.py` (OTG) | ~7 FPS reais (90–115 ms IA); suscetível a ruído eletromagnético dos motores no barramento I2C. |
+| **2** | ESP32-S3-CAM N16R8 (OV5640) | **I2C Slave Dual-Core (Bloco Dexter Industries EV3-G)** | `visualizador.py` (OTG) | ~7 FPS reais (90–115 ms IA); framebuffer não é nativo e lente OV5640 com muito ruído.|
 | **3 (Final)** | **OpenMV Cam H7 R2 + VL53L1X** | **UART Emulado LPF2 (`AutoID: 85` — Bloco OFDL EV3-G)** | **OpenMV IDE (Framebuffer nativo)** | **14–18 FPS reais, comunicação blindada, fusão X/Y/Z em tempo real e estabilidade total na Nacional.** |
 
 ---
