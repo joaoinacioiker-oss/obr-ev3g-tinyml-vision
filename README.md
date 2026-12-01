@@ -47,8 +47,8 @@
 
 ## 🎥 2. Demonstração Prática em Vídeo
 
-* **[Vídeo 1 — Visão Computacional em Tempo Real (OpenMV IDE)](COLE_AQUI_O_LINK_DO_VIDEO_1):** Framebuffer da OpenMV Cam H7 R2 executando o modelo FOMO e rastreando simultaneamente os centroides das esferas prata e preta.
-* **[Vídeo 2 — Resgate Autônomo Guiado por IA + Laser ToF](COLE_AQUI_O_LINK_DO_VIDEO_2):** Sequência completa na arena: busca rotacional, centralização no eixo X, aproximação guiada pelo sensor ToF (pino W do EV3-G), recuo de segurança e acionamento da garra.
+* **[Vídeo 1 — Visão Computacional em Tempo Real (OpenMV IDE)](https://youtu.be/Z7FSEEPfymo):** Framebuffer da OpenMV Cam H7 R2 executando o modelo FOMO e rastreando simultaneamente os centroides das esferas prata e preta.
+* **[Vídeo 2 — Resgate Autônomo Guiado por IA + Laser ToF](https://youtu.be/Z6euMkc24_0):** Sequência completa na arena: busca rotacional, centralização no eixo X, aproximação guiada pelo sensor ToF (pino W do EV3-G), recuo de segurança e acionamento da garra.
 
 ---
 
