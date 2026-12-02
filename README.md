@@ -236,7 +236,7 @@ Com base nos dados coletados na Etapa Nacional e nos experimentos de dezembro de
 
 Este projeto foi construído sobre ferramentas *open-source* da comunidade de robótica educacional e adaptadas para fusão de sensores e TinyML em competição:
 
-* **OFDL (Open Future Development Lab):** Pelo desenvolvimento do bloco customizado **OpenMV para LEGO EV3-G** (`blocks.xml`), do bloco de controle **PD**, dos blocos **HSVL / Toolbox (Normalize)**, do script base `main.py` e da estrutura de comunicação serial UART/LPF2 que serviram de base para as modificações de injeção dinâmica do eixo Z (ToF VL53L1X) e pipeline híbrido FOMO + LAB.
+* **OFDL (Original Flipped Digital Lab) Robotics Lab Taiwan:** Pelo desenvolvimento do bloco customizado **OpenMV para LEGO EV3-G** (`blocks.xml`), do bloco de controle **PD**, dos blocos **HSVL / Toolbox (Normalize)**, do script base `main.py` e da estrutura de comunicação serial UART/LPF2 que serviram de base para as modificações de injeção dinâmica do eixo Z (ToF VL53L1X) e pipeline híbrido FOMO + LAB.
 * **Tufts University (CEEO) & Anthony Hsu:** Pelo desenvolvimento original da biblioteca **`LPF2.py`** (emulação do aperto de mão elétrico e protocolo LUMP/LPF2 em MicroPython com recuperação automática de *NACK*).
 * **Dexter Industries:** Pelo bloco **I2C customizado para LEGO Mindstorms EV3-G**, utilizado na Fase 2 para estabelecer a comunicação via barramento I2C entre o EV3 e a ESP32-S3-CAM atuando como escravo I2C.
 * **Edge Impulse:** Pela plataforma de treinamento e quantização (INT8) dos modelos **FOMO (MobileNetV2 0.35)** com o dataset de **3.400 imagens** embarcados tanto na ESP32-S3 quanto na OpenMV Cam H7 R2.
