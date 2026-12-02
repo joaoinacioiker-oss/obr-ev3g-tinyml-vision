@@ -60,6 +60,12 @@
 
 * **[Vídeo 1 — Visão Computacional em Tempo Real (OpenMV IDE)](https://youtu.be/Z7FSEEPfymo):** Framebuffer da OpenMV Cam H7 R2 executando o modelo FOMO e rastreando simultaneamente os centroides das esferas prata e preta.
 * **[Vídeo 2 — Resgate Autônomo Guiado por IA + Laser ToF e ida ao Blob verde simulando o triângulo verde da área de resgate](https://youtu.be/Z6euMkc24_0):** Sequência completa na arena: busca rotacional, centralização no eixo X, aproximação guiada pelo sensor ToF (pino W do EV3-G), recuo de segurança e acionamento da garra, giro até encontrar o verde, aproximação até distância predeterminada ser atingida, giro de 180 graus para alinhar a caçamba e parada final.
+* 
+* ### Protótipos Anteriores (Fases 1 e 2 — ESP32-CAM & ESP32-S3-CAM)
+* **[Vídeo A — Fase 1 (AI-Thinker ESP32-CAM): Primeira Inferência FOMO Embarcada e Diferenciação Luminosa](https://youtube.com/shorts/2EckC3P8Gfk):** Primeiro teste funcional rodando a rede neural FOMO localmente e imprimindo no Monitor Serial as classes `PRATA` (LED embutido aceso fixamente) e `PRETA` (LED embutido piscando) com suas respectivas coordenadas `(x, y, w, h)`.
+* **[Vídeo B — Fase 2 (ESP32-S3-CAM): Telemetria Serial no VS Code (Confiança, X, Y, W e H)](https://youtu.be/AWAZ3R-6AfM):** Execução do modelo FOMO na ESP32-S3 exibindo em tempo real no terminal do VS Code a classificação do alvo (`Prata` ou `Preta`), índice de confiança e coordenadas `(x, y, w, h)`.
+* **[Vídeo C — Fase 2 (ESP32-S3-CAM + EV3): Diferenciação Sonora de Vítimas no Robô](https://youtube.com/shorts/41d46I5w_3M):** Integração embarcada no chassi onde o robô distingue as esferas em tempo real por feedback sonoro dedicado (bipe agudo para vítima preta e bipe grave para vítima prata).
+
 
 ---
 
