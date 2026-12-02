@@ -193,7 +193,7 @@ Com isso, o script `main.py` realiza a **injeção dinâmica de payload** no vet
 
 ## 🧪 10. Validação Experimental Pós-Nacional: Pybricks 4.1.3 + UART Direta
 
-> **Nota de Contexto:** Os experimentos desta seção foram realizados **após a Etapa Nacional (01/12/2026)** em bancada na escola, com o objetivo de validar empiricamente as melhorias de software e protocolo propostas para as futuras gerações do robô, utilizando o mesmo hardware físico (**LEGO Mindstorms EV3 + OpenMV Cam H7 R2**).
+> **Nota de Contexto:** Os experimentos desta seção foram realizados **após a Etapa Nacional (01/12/2026)** em minha casa, com o objetivo de validar empiricamente as melhorias de software e protocolo propostas para as futuras gerações do robô, utilizando o mesmo hardware físico (**LEGO Mindstorms EV3 + OpenMV Cam H7 R2**).
 
 ### 10.1 Comparativo Técnico: EV3-G (`LPF2`) vs. Pybricks 4.1.3 (`UARTDevice`)
 
