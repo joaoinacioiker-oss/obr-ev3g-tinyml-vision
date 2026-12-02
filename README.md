@@ -58,8 +58,8 @@
 
 ## 🎥 2. Demonstração Prática em Vídeo (Nacional 2026)
 
-* **[Vídeo 1 — Visão Computacional em Tempo Real (OpenMV IDE)](https://youtu.be):** Framebuffer da OpenMV Cam H7 R2 executando o modelo FOMO e rastreando simultaneamente os centroides das esferas prata e preta.
-* **[Vídeo 2 — Resgate Autônomo Guiado por IA + Laser ToF](https://youtu.be):** Sequência completa na arena: busca rotacional, centralização no eixo X, aproximação guiada pelo sensor ToF (pino W do EV3-G), recuo de segurança e acionamento da garra.
+* **[Vídeo 1 — Visão Computacional em Tempo Real (OpenMV IDE)](https://youtu.be/Z7FSEEPfymo):** Framebuffer da OpenMV Cam H7 R2 executando o modelo FOMO e rastreando simultaneamente os centroides das esferas prata e preta.
+* **[Vídeo 2 — Resgate Autônomo Guiado por IA + Laser ToF e ida ao Blob verde simulando o triângulo verde da área de resgate](https://youtu.be/Z6euMkc24_0):** Sequência completa na arena: busca rotacional, centralização no eixo X, aproximação guiada pelo sensor ToF (pino W do EV3-G), recuo de segurança e acionamento da garra, giro até encontrar o verde, aproximação até distância predeterminada ser atingida, giro de 180 graus para alinhar a caçamba e parada final.
 
 ---
 
@@ -210,6 +210,9 @@ Com isso, o script `main.py` realiza a **injeção dinâmica de payload** no vet
   * Para contornar a limitação conhecida de descoberta Bluetooth Classic (RFCOMM) do EV3 nos navegadores modernos no Windows, configurou-se uma *pipeline* via **`uv` + `pybricks-cli` (`pb`)** integrada diretamente ao **VS Code**, permitindo envio e leitura serial sem cabos.
 * **4. Conclusão de Engenharia sobre Arquitetura Híbrida de Pista:**
   * Embora o seguidor de linha por câmera tenha sido validado com sucesso no Pybricks, os testes confirmaram que, para seguimento de linha puro em robôs de esteiras, uma **matriz de 8 LEDs IR (`< 1 ms`) + 2 sensores de cor HSV** oferece imunidade superior a sombras de junção entre ladrilhos e perspectivas de curva — consolidando a recomendação de manter a câmera dedicada exclusivamente à área de resgate.
+
+  * **[Vídeo 3 — Visão Computacional na OpenMV IDE (Seguidor de Linha e Parada no Verde)](https://youtu.be/gNHXhf1h1os):** Framebuffer da OpenMV Cam H7 R2 exibindo o rastreamento de contorno, a linha vetorial de direção e a detecção dos marcadores verdes.
+  * **[Vídeo 4 — Teste Prático na Pista: EV3 Pybricks 4.1.3 Seguindo Linha e Parando no Verde (~75 FPS)](https://youtu.be/sz7-Ej-vn1g):** Demonstração do robô percorrendo os ladrilhos via comunicação UART direta (`115200 bps`) sem cabo, com controle *Smoothstep* nas esteiras e frenagem imediata ao detectar o verde.
 
 ---
 
