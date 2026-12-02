@@ -65,8 +65,7 @@
 * **[Vídeo A — Fase 1 (AI-Thinker ESP32-CAM): Primeira Inferência FOMO Embarcada e Diferenciação Luminosa](https://youtube.com/shorts/2EckC3P8Gfk):** Primeiro teste funcional rodando a rede neural FOMO localmente e imprimindo no Monitor Serial as classes `PRATA` (LED embutido aceso fixamente) e `PRETA` (LED embutido piscando) com suas respectivas coordenadas `(x, y, w, h)`.
 * **[Vídeo B — Fase 2 (ESP32-S3-CAM): Telemetria Serial no VS Code (Confiança, X, Y, W e H)](https://youtu.be/AWAZ3R-6AfM):** Execução do modelo FOMO na ESP32-S3 exibindo em tempo real no terminal do VS Code a classificação do alvo (`Prata` ou `Preta`), índice de confiança e coordenadas `(x, y, w, h)`.
 * **[Vídeo C — Fase 2 (ESP32-S3-CAM + EV3): Diferenciação Sonora de Vítimas no Robô](https://youtube.com/shorts/41d46I5w_3M):** Integração embarcada no chassi onde o robô distingue as esferas em tempo real por feedback sonoro dedicado (bipe agudo para vítima preta e bipe grave para vítima prata).
-
-
+Houve uma confusão na resposta da IA na última esfera preta devido a proximidade com o LED embutido da ESP que alterou a aparência na visão da câmera.
 ---
 
 ## 📂 3. Arquitetura de Pastas do Repositório
